@@ -111,7 +111,12 @@ function execNativeTool(
         [string] $nativeToolDisplayName,
         [object[]] $passThruArgs)
 {
-    & ${nativeTool} @passThruArgs
+#note: splatting passThruArgs may not be necessary when calling native/external tool:
+# https://stackoverflow.com/a/51219535/6169408
+    #& ${nativeTool} @passThruArgs
+    # Use cmd to redirect stderr to stdout as text before powershell sees it.  If you tell
+    # powershell 2>&1, it turns output on stderr into an ErrorRecord, which halts the script.
+    & cmd.exe /c "2>&1" ${nativeTool} @passThruArgs
     if ($LastExitCode -ne 0)
     {
         throw "${nativeToolDisplayName} error $LastExitCode"
