@@ -90,6 +90,14 @@ Caption           : Office 16 Click-to-Run Extensibility Component
 Use the environment ‘drive’ provider:  
 `del env:VARNAME`
 
+## Case-(In)Sensitive Comparison
+- `-eq`, `-ieq`, `-ceq` - equals
+- `-ne`, `-ine`, `-cne` - not equals
+- `-gt`, `-igt`, `-cgt` - greater than
+- `-ge`, `-ige`, `-cge` - greater than or equal
+- `-lt`, `-ilt`, `-clt` - less than
+- `-le`, `-ile`, `-cle` - less than or equal
+
 ## uuidgen
 `function uuidgen { [Guid]::NewGuid().ToString() }`
 
