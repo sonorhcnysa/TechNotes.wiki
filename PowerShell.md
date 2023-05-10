@@ -29,6 +29,10 @@ use `select-string`:
 - may need to convert objects to strings before select-string:  
 `dir env: | out-string -stream | select-string -pattern ssh`
 
+## tail -f
+To continually output the most recent content added to a file, use  
+`get-content [-tail n] -wait`
+
 ## Initialize array
 - `$A = 22,5,10,8,12,9,80`
 - `$B = ,7`
