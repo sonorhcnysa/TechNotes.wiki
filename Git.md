@@ -55,6 +55,17 @@ Host *
 ```
 ssh-keyscan -t rsa bitbucket.org >> ~/.ssh/known_hosts
 ```
+#### Trying to fix the non-stickyness mentioned above
+* `.ssh/config`, specify the key to add
+```
+Host *
+    UseKeychain yes
+Host bitbucket.org
+    HostName bitbucket.org
+    User dave-cox
+    IdentityFile ~/.ssh/git-client-key-20200827
+```
+
 ## Add executable bit to file (without a unix filesystem)
 `git update-index --chmod=+x /path/to/file`
 (https://stackoverflow.com/q/13237611/6169408)
