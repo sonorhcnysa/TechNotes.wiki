@@ -1,3 +1,6 @@
+## Get Version
+`/bin/bash --version`
+
 ## Arrays
 ### Initialization
 Just use parentheses around multiple values separated by spaces:
