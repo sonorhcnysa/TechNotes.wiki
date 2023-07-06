@@ -16,6 +16,7 @@ arr=([2]="apple" [3]="banana" [4]="cherry")
 ```
 echo ${arr[@]}
 ```
+
 Diagnostic-friendly:
 ```
 > declare -p dbFiles
@@ -37,3 +38,5 @@ example:
             ls "$dbDir"/aamfetch "$dbDir"/aamfetch_* | grep -E "/aamfetch(_\d+)?$" &&                          \
             printf '\0')
 ```
+## Associative Arrays
+**_Not Implemented in macOS Bash 3.2_**
