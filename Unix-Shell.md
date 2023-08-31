@@ -40,3 +40,22 @@ example:
 ```
 ## Associative Arrays
 **_Not Implemented in macOS Bash 3.2_**
+
+## Parameter Substitution
+### When variable is unset or null
+https://tldp.org/LDP/abs/html/parameter-substitution.html  
+`${parameter-default}`  If parameter is not set, use default.  
+`${parameter:-default}`  If parameter is not set or is set to null, use default.  
+  
+`${parameter=default}`  If parameter not set, _set it_ to default.  
+`${parameter:=default}`  If parameter not set or is set to null, _set it_ to default.  
+  
+See above link for more  
+* if parameter set, use alternate value  
+* if param set, use it, else print error and abort  
+* string length `${#var}`. 
+* remove patterns from front/back of var  
+* substrings  
+* substring/pattern replacement  
+
+
