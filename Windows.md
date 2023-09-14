@@ -6,6 +6,7 @@ https://pureinfotech.com/bring-back-classic-context-menu-windows-11
 https://allthings.how/how-to-show-more-options-by-default-in-windows-11-file-explorer/
 
 # Win11 Windows Update Don't Auto Reboot
+Likely have to create the key path:
 ```
 HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Update\AU
     NoAutoRebootWithLoggedOnUser = (REG_DWORD) 1
