@@ -12,6 +12,11 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Update\AU
     NoAutoRebootWithLoggedOnUser = (REG_DWORD) 1
 ```
 
-# Scheduled Tasks Can Wake Computer (Even from Hibernate?)
+# Scheduled Tasks Can Wake Computer, Even from Hibernate
+See DriverGuru [there](https://github.com/sonorhcnysa/TechNotes/wiki/Windows#scheduled-tasks-can-wake-computer-even-from-hibernate)
+> In hibernate your motherboard is still getting standby power, +5SB (as it is even when the OS is shut down). If it wasn't, your power button wouldn't work. Standby power allows the wake timers on the motherboard to wake the machine from either hibernate or sleep (the motherboard doesn't know the difference between these, and doesn't do anything different for them).
+
+> This is implemented in the motherboard's time-of-day clock, which has a feature not > unlike an alarm clock. If the OS hibernates or sleeps but has a scheduled wakeup time, the "alarm clock" is simply programmed to effectively press the power button at the appropriate time. It doesn't require the OS to be running any more than does timekeeping while the machine is hibernated.  
+
 To list current items that will wake the computer:  
 (as Admin:) `powercfg /waketimers`
