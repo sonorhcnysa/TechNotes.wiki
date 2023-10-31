@@ -20,7 +20,7 @@
 `pulumi preview`
 
 ### Sync Pulumi state with providers' actual infrastructure
-(In case the infrastructure has been changed from outside Pulumi, as in manual edits in Google Cloud.)
+(In case the infrastructure has been changed from outside Pulumi, as in manual edits in Google Cloud.)  
 `pulumi refresh`
 
 ### Convert basic/declarative yaml project file to a program
