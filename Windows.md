@@ -26,5 +26,5 @@ Also: [here](https://stackoverflow.com/a/28148903) there's powershell code for f
 # Sleep from Keyboard
 (If using a keyboard without a power button, or power button is configured to do something other than sleep)  
   
-**Win + X > U > S**  
+**Win + X** > **U** > **S**  
   
