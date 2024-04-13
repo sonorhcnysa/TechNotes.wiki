@@ -22,3 +22,9 @@ To list current items that will wake the computer:
 (as Admin:) `powercfg /waketimers`
 
 Also: [here](https://stackoverflow.com/a/28148903) there's powershell code for finding a `Microsoft-Windows-Power-Troubleshooter` logged event with a Wake Source property that may indicate the responsible party.
+
+# Sleep from Keyboard
+(If using a keyboard without a power button, or power button is configured to do something other than sleep)  
+  
+**Start+X > U > S**  
+  
