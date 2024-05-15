@@ -49,7 +49,7 @@ $dlls = @(
 )
 ```
 
-#Dictionary / Associative Array
+## Dictionary / Associative Array
 Use braces instead of parentheses:  
 ```
 $headers = @{
