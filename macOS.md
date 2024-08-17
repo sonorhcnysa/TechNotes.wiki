@@ -1,12 +1,12 @@
 ### To view hidden files in Finder:
-in newer macOS, just hit Cmd + Shift + .
+in newer macOS, just hit **Cmd** + **Shift** + **.**
 
 alternately, and for older macOS:
-
-
-
+```
 > defaults write com.apple.Finder AppleShowAllFiles true
 > killall Finder
+```
+
 ### Show all filename extensions:
 Finder > Preferences > Advanced
 
@@ -31,9 +31,7 @@ post-Mojave: **⌘** + **Shift** + **5** brings up a GUI
 ### Change Where Screenshots Are Saved
 **⌘** + **Shift** + **5** GUI as above **> Options > Other Location…**
  
-
-Open image-20240329-160950.png
-image-20240329-160950.png
+TODO: image-20240329-160950.png
 
 ### Lock Screen
 **Ctrl** + **⌘** + **Q**
@@ -46,36 +44,27 @@ Shortly:
 `sleep 1; sudo shutdown -s now`
 
 ### Sublime Merge customization
-/Users/dcox/Library/Application Support/Sublime Merge/Packages/User/Tag.sublime-menu
-
-/Users/dcox/Library/Application Support/Sublime Merge/Packages/User/Default.sublime-keymap
+* /Users/dcox/Library/Application Support/Sublime Merge/Packages/User/Tag.sublime-menu
+* /Users/dcox/Library/Application Support/Sublime Merge/Packages/User/Default.sublime-keymap
 
 reference:
-
-/Users/dcox/tmp/Default.sublime-package/Main.sublime-menu
-
-/Users/dcox/tmp/Default - Merge.sublime-package/Default (OSX).sublime-keymap
-
-/Users/dcox/tmp/Default - Merge.sublime-package/Default (Windows).sublime-keymap
+* /Users/dcox/tmp/Default.sublime-package/Main.sublime-menu
+* /Users/dcox/tmp/Default - Merge.sublime-package/Default (OSX).sublime-keymap
+* /Users/dcox/tmp/Default - Merge.sublime-package/Default (Windows).sublime-keymap
 
 ### sudo without password
 * `pushd /private/etc/sudoers.d`
 * `sudo visudo -f ./test-no-pass`
 * enter: `test    ALL = (ALL) NOPASSWD: ALL`  
-** where `test` is the account to have no-password `sudo` privilege.  
+  * where `test` is the account to have no-password `sudo` privilege.  
 * **look for validation error messages from** `visudo`
 
 ### Mission Control
-(launch) Mission Control: **ctrl** + ↑
-
-Application windows: **ctrl** + ↓
-
-Show desktop: **F11**
-
-Move left a space: **ctrl** + ←
-
-Move right a space: **ctrl** + →
-
+(launch) Mission Control: **ctrl** + ↑  
+Application windows: **ctrl** + ↓  
+Show desktop: **F11**  
+Move left a space: **ctrl** + ←  
+Move right a space: **ctrl** + →  
 Switch to Desktop n: **ctrl** + n
 
 ### Use Mac Laptop with Lid Closed
@@ -95,19 +84,21 @@ TBD…
 Optionally click the **Edit** button to change the local-network name.
 
 ### Creating root-level directories and symbolic links on macOS Catalina+
-(which has read-only root)
+    (which has read-only root)
 
 Create/edit `/etc/synthetic.conf` with permissions (root:read+write, wheel:read, everyone:read)
 
 https://derflounder.wordpress.com/2020/01/18/creating-root-level-directories-and-symbolic-links-on-macos-catalina/
 
-For example, **/etc/synthetic.conf** may look like this:
+> For example, **/etc/synthetic.conf** may look like this:
 ```
 # create an empty directory named "foo" at / which may be mounted over
 foo
+
 # create a symbolic link named "bar" at / which points to
 # "System/Volumes/Data/bar", a writeable location at the root of the data volume
 bar     System/Volumes/Data/bar
+
 # create a symbolic link named "baz" at / which points to "Users/me/baz"
 baz     Users/me/baz
 ```
@@ -116,7 +107,7 @@ baz     Users/me/baz
 UUID=F66CDCD0-EB45-4562-A6BD-D1C7C73C3AA1 /repos apfs rw,nobrowse 0 2
 UUID=9F56D36B-D2D0-456C-B555-20FBF10861BD /tools apfs rw,nobrowse 0 2
 ```
-(Use **sudo vifs** to edit **/etc/fstab** safely.)
+(Use `sudo vifs` to edit `/etc/fstab` safely.)
 
 ### Xcode
 #### Install Command-line Tools
@@ -141,13 +132,13 @@ https://web.archive.org/web/20160314030051/http://osxnotes.net/keybindings.html
 [https://www.hcs.harvard.edu/~jrus/Site/Cocoa Text System.html](https://www.hcs.harvard.edu/~jrus/Site/Cocoa%20Text%20System.html)
 
 ### Extract Files from Installer Package (.pkg file)
-`pkgutil --expand-full <pkg-file> <destination-dir>`
-(`destination-dir` need not exist)
-example:
+`pkgutil --expand-full <pkg-file> <destination-dir>`  
+(`destination-dir` need not exist)  
+example:  
     `pkgutil --expand-full AppInstaller.pkg ./extracted`
 
 ### Crash On-Demand
-To make a process crash, from outside the process, simulate a segmentation-violation:
+To make a process crash, from outside the process, simulate a segmentation-violation:  
 `sudo kill -SEGV <pid>`
 
 ### Debugger Stops on Signal
@@ -158,13 +149,13 @@ You can configure the debugger not to stop, and let the signal pass to the proce
 at the lldb console prompt, which is available in the Xcode Debugger Output pane when the process is paused.
 
 ### _sigtramp()
-`_sigtramp()` is a _trampoline_ that receives any signal (requiring user-mode handling), and then is responsible for finding and invoking the actual handler function.
+`_sigtramp()` is a _trampoline_ that receives any signal (requiring user-mode handling), and then is responsible for finding and invoking the actual handler function.  
 https://github.com/apple/darwin-libplatform/blob/main/src/setjmp/generic/sigtramp.c 
 
 ### Xcode Exit Status 65
 (CI reports “Exited with code exit status 65” or build script fails with exit status 65)
 
-This occurs if a build step executed by `xcode-build` fails, but it is not necessarily the last step or a CodeSign step.  Search back through the build log for <step> `failed with a nonzero exit code`.
+This occurs if a build step executed by `xcode-build` fails, but it is not necessarily the last step or a CodeSign step.  Search back through the build log for \<step\> `failed with a nonzero exit code`.
 
 Sometimes this occurs when a unit test crashes:
 ```
@@ -180,7 +171,7 @@ Sometimes this occurs when a unit test crashes:
 ```
 
 ### Dbg Tracing to OS
-use os_log_debug(log, message), where log is from os_log_create(subsystem, category).  
+use `os_log_debug(log, message)`, where `log` is from `os_log_create(subsystem, category)`.  
 
 So we want to view the Mac’s unified logging for level debug, subsystem 'as.passed.to.os_log_create'.
 ```
@@ -208,4 +199,4 @@ You can use `objdump` (previously `otool`) to see the symbols defined, and those
 ```
 objdump --syms --demangle ./MyCpp.o
 ```
-I think those referenced but not defined in the same object file are "undefined" and designated with *UND* in the output.  Presumably these are typically resolved from other object files or libraries at link time.  And if they cannot be found, then the linker issues undefined-symbol errors.
+I think those referenced but not defined in the same object file are "undefined" and designated with \*UND\* in the output.  Presumably these are typically resolved from other object files or libraries at link time.  And if they cannot be found, then the linker issues undefined-symbol errors.
