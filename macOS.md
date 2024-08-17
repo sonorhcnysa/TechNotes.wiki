@@ -199,4 +199,4 @@ You can use `objdump` (previously `otool`) to see the symbols defined, and those
 ```
 objdump --syms --demangle ./MyCpp.o
 ```
-I think those referenced but not defined in the same object file are "undefined" and designated with \*UND\* in the output.  Presumably these are typically resolved from other object files or libraries at link time.  And if they cannot be found, then the linker issues undefined-symbol errors.
+I think those referenced but not defined in the same object file are "undefined" and designated with `*UND*` in the output.  Presumably these are typically resolved from other object files or libraries at link time.  And if they cannot be found, then the linker issues undefined-symbol errors.
