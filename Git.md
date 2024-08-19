@@ -75,3 +75,7 @@ Host bitbucket.org
 `git push --delete <origin> <tag-name>`
 * local:  
 `git tag -d <tag-name>`
+
+## Windows Checkout Verbatim (Preserve LF without CR)
+Do this upon dev box setup, and early in CI jobs, so cloning/fetching/pushing doesn’t try to translate line endings.  Assuming you’re doing cross-platform development and want to use plain CR on Windows as well as Unix.  
+`git config --global core.autocrlf false`
