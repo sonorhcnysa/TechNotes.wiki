@@ -200,3 +200,11 @@ You can use `objdump` (previously `otool`) to see the symbols defined, and those
 objdump --syms --demangle ./MyCpp.o
 ```
 I think those referenced but not defined in the same object file are "undefined" and designated with `*UND*` in the output.  Presumably these are typically resolved from other object files or libraries at link time.  And if they cannot be found, then the linker issues undefined-symbol errors.
+
+### Prevent machine wake due to Power Nap
+(which lights up external monitors if connected)  
+https://support.apple.com/en-ae/guide/mac-help/mh40774/mac  
+https://discussions.apple.com/thread/252061187?page=2&sortBy=rank  
+```
+sudo pmset -a powernap 0
+```
