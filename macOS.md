@@ -221,8 +221,7 @@ chown root clients.plist
 plutil -convert xml1 clients.plist
 vi clients.plist
 ```
-* Delete the dictionary entry for `scthost` (which is a sub `<dict>`), e.g. with key `GUID:icom.bgrove.scthost:`
+* Delete the dictionary entry for `scthost` (which is an entire sub `<dict>...</dict>`), e.g. with key `GUID:icom.bgrove.scthost:`
 * Save and quit the text editor (vi: `:wq`)
-* ?? kill `locationd` ??
 * Reboot (so `locationd` will abandon its cached notion of the permissions and re-read them from the file)
 * Notice that the ownership of `clients.plist` is reverted to `_locationd`
