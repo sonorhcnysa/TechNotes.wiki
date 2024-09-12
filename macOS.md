@@ -226,4 +226,5 @@ vi clients.plist
 * Save and quit the text editor (vi: `:wq`)
 * Reboot (so `locationd` will abandon its cached notion of the permissions and re-read them from the file)
 * Notice that the ownership of `clients.plist` is reverted to `_locationd`
+
 Note, I was unable to get `plutil` or `PlistBuddy` to remove entries from `clients.plist`, with each claiming the `<GUID>:i<bundle ID>:` entry was not present, hence the conversion to XML and subsequent use of `vi`.
