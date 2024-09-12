@@ -208,3 +208,18 @@ https://discussions.apple.com/thread/252061187?page=2&sortBy=rank
 ```
 sudo pmset -a powernap 0
 ```
+
+### Reset Location Services permission of an app to unprompted state
+* Grant the Terminal app "Full Disk Access" under **System Settings** > **Privacy & Security**
+* Edit the Location Services permissions database:
+```
+sudo /bin/zsh
+cd /var/db/locationd
+chmod 664 clients.plist
+chown root clients.plist
+plutil -convert xml1 clients.plist
+vi clients.plist
+```
+* Delete the dictionary entry for `scthost` (which is a sub `<dict>`), e.g. with key `GUID:icom.bgrove.scthost:`
+* Save and quit the text editor (vi: `:wq`)
+* Reboot
