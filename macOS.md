@@ -210,6 +210,7 @@ sudo pmset -a powernap 0
 ```
 
 ### Reset Location Services permission of an app to unprompted state
+* Uninstall the agent (scthost.app)
 * Grant the Terminal app "Full Disk Access" under **System Settings** > **Privacy & Security**
 * Edit the Location Services permissions database:
 ```
@@ -222,5 +223,6 @@ vi clients.plist
 ```
 * Delete the dictionary entry for `scthost` (which is a sub `<dict>`), e.g. with key `GUID:icom.bgrove.scthost:`
 * Save and quit the text editor (vi: `:wq`)
+* ?? kill `locationd` ??
 * Reboot (so `locationd` will abandon its cached notion of the permissions and re-read them from the file)
 * Notice that the ownership of `clients.plist` is reverted to `_locationd`
