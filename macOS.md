@@ -210,9 +210,10 @@ sudo pmset -a powernap 0
 ```
 
 ### Reset Location Services permission of an app to unprompted state
-* Uninstall the agent (scthost.app)
+* Determine the application's bundle ID
+* Uninstall the application
 * Grant the Terminal app "Full Disk Access" under **System Settings** > **Privacy & Security**
-* Edit the Location Services permissions database:
+* Edit the Location Services permissions database, using shell commands in the Terminal app:
 ```
 sudo /bin/zsh
 cd /var/db/locationd
@@ -221,7 +222,8 @@ chown root clients.plist
 plutil -convert xml1 clients.plist
 vi clients.plist
 ```
-* Delete the dictionary entry for `scthost` (which is an entire sub `<dict>...</dict>`), e.g. with key `GUID:icom.bgrove.scthost:`
+* Delete the dictionary entry for your app (which is an entire sub `<dict>...</dict>`), e.g. with key `<GUID>:i<bundle ID>:`
 * Save and quit the text editor (vi: `:wq`)
 * Reboot (so `locationd` will abandon its cached notion of the permissions and re-read them from the file)
 * Notice that the ownership of `clients.plist` is reverted to `_locationd`
+Note, I was unable to get `plutil` or `PlistBuddy` to remove entries from `clients.plist`, with each claiming the `<GUID>:i<bundle ID>:` entry was not present, hence the conversion to XML and subsequent use of `vi`.
