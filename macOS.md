@@ -225,6 +225,6 @@ vi clients.plist
 * Delete the dictionary entry for your app (which is an entire sub `<dict>...</dict>`), e.g. with key `<GUID>:i<bundle ID>:`
 * Save and quit the text editor (vi: `:wq`)
 * `kill -KILL <pid-of-locationd>`
-* Notice that the ownership of `clients.plist` is reverted to `_locationd`
+* Notice that the ownership of `clients.plist` is reverted to `_locationd`, and locationd resumes running immediately.
 
 Note, I was unable to get `plutil` or `PlistBuddy` to remove entries from `clients.plist`, with each claiming the `<GUID>:i<bundle ID>:` entry was not present, hence the conversion to XML and subsequent use of `vi`.
