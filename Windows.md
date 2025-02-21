@@ -42,3 +42,39 @@ where priority:
 Below Normal: 5
 Above Normal: 6
 ```
+
+# Minidump On Demand
+Process Explorer can create a [mini]dump of a running process (no crash needed).  
+To create a dump of a 32-bit process, _**use 32-bit Process Explorer**_!
+
+# Run As SYSTEM
+To execute a program with the OS’s SYSTEM access token,
+* first run Windows Terminal or cmd.exe as administrator (elevated)
+* then use `psexec -s`, e.g.: `c:\bin\psexec.exe -s powershell.exe`
+
+To launch a new shell console window, instead of connecting the new shell’s pipes through psexec back to the originating console, use `-i` (interactive) and `-d` (don’t wait):
+
+`c:\bin\psexec.exe -s -i -d powershell.exe`
+
+See also [PowerShell | run powershell as SYSTEM](https://activtrak.atlassian.net/wiki/spaces/~61759137/pages/1735983107/PowerShell#run-powershell-as-SYSTEM)
+
+# JIT Debugging on Crash
+[Via Visual Studio](https://docs.microsoft.com/en-us/visualstudio/debugger/debug-using-the-just-in-time-debugger?view=vs-2019) (running as Administrator)  
+[Via Registry](https://docs.microsoft.com/en-us/visualstudio/debugger/debug-using-the-just-in-time-debugger?view=vs-2019#disable-just-in-time-debugging-from-the-windows-registry):  
+`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AeDebug\Debugger`  
+`HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows NT\CurrentVersion\AeDebug\Debugger`
+```
+Auto = (REG_SZ) 1
+
+Debugger = (REG_SZ) "C:\bin\procdump.exe" -accepteula -j "C:\procdump" %ld %ld %p
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                        for example
+
+Debugger = (REG_SZ) "C:\WINDOWS\System32\vsjitdebugger.exe -p ..."
+```
+[Troubleshooting](https://docs.microsoft.com/en-us/visualstudio/debugger/debug-using-the-just-in-time-debugger?view=vs-2019#jit_errors)
+
+# List Terminal Services Sessions
+`qwinsta [/server:<hostname>]`
+
+(Note the developers called these sessions WinStations, not to be confused with Windows’s original Window Stations.)
