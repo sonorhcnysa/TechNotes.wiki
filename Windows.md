@@ -27,4 +27,18 @@ Also: [here](https://stackoverflow.com/a/28148903) there's powershell code for f
 (If using a keyboard without a power button, or power button is configured to do something other than sleep)  
   
 **Win + X** > **U** > **S**  
-  
+
+# Persistent Priority Class for Programs
+https://answers.microsoft.com/en-us/windows/forum/all/how-to-permanently-set-priority-processes-using/2f9ec439-5333-4625-9577-69d322cfbc5e
+```
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\PROGRAM.EXE\PerfOptions
+"CpuPriorityClass"=(REG_DWORD) <priority>
+```
+where priority:
+```
+         Low: 1
+      Normal: 2
+        High: 3
+Below Normal: 5
+Above Normal: 6
+```
