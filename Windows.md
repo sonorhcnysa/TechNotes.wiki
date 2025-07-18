@@ -78,3 +78,11 @@ Debugger = (REG_SZ) "C:\WINDOWS\System32\vsjitdebugger.exe -p ..."
 `qwinsta [/server:<hostname>]`
 
 (Note the developers called these sessions WinStations, not to be confused with Windows’s original Window Stations.)
+
+# Enable UAC-Elevated Processes to Access Mapped Network Drive Letters
+Logging in as a user who can consent to elevate (to Admin privileges & High integrity level) creates two logon sessions: an elevated one, and the least-rights one.  Mapped network drives are implemented as kernel object symbolic links, usually in a namespace specific to one logon session, the least-rights one, so processes running in the elevated session cannot see the drives.  You can configure Windows to create those symlinks in namespaces for both sessions with a registry entry:
+[EnableLinkedConnections](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/mapped-drives-not-available-from-elevated-command#detail-to-configure-the-enablelinkedconnections-registry-entry)
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    EnableLinkedConnections = (REG_DWORD)1
+```
