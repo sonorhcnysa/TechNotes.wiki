@@ -228,3 +228,75 @@ vi clients.plist
 * Notice that the ownership of `clients.plist` is reverted to `_locationd`, and locationd resumes running immediately.
 
 Note, I was unable to get `plutil` or `PlistBuddy` to remove entries from `clients.plist`, with each claiming the `<GUID>:i<bundle ID>:` entry was not present, hence the conversion to XML and subsequent use of `vi`.
+
+### Accelerate Sequoia monthly prompt for Screen Recording permission
+Note this pertains to apps using a single-screenshot API rather than those using ScreenCaptureKit streaming with the associated sharing picker GUI.
+
+Edit `~/Library/Group Containers/group.com.apple.replayd/ScreenCaptureApprovals.plist`:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>/Library/PrivilegedHelperTools/scthostp</key>
+	<date>2024-09-26T16:40:12Z</date>
+</dict>
+</plist>
+```
+Remove the <key>...</key> and following <date>...</date> associated with the app for which you’d like to see the prompt sooner:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+</dict>
+</plist>
+```
+Kill the replayd agent, so it’ll restart and reload the above .plist file:
+```
+> ps -A | grep replayd
+ 6506 ??         0:03.11 /usr/libexec/replayd
+ 6508 ttys000    0:00.00 grep replayd
+> kill -KILL 6506
+```
+The “monthly” Screen Recording permission prompt should appear the next time the app tries to take a screenshot.
+
+### TCC Database(s)
+TCC = Transparency Consent and Control
+
+#### macOS:
+`/Library/Application Support/com.apple.TCC/TCC.db`  
+`/Library/Application Support/com.apple.TCC/MDMOverrides.plist` (binary plist format)
+
+`/Users/username/Library/Application Support/com.apple.TCC/TCC.db`
+
+Non-TCC:
+
+Location Services: `/var/db/locationd/clients.plist`
+
+#### iOS:
+`/private/var/mobile/Library/TCC/TCC.db`
+
+#### Viewing
+The .db files are SQLite (3) format.  They’re protected, so we won’t be able to change them using sqlite3 tools.
+```
+cp "/Library/Application Support/com.apple.TCC/TCC.db" /Users/user/issues/TCC/TCC.db
+chown <user> /Users/user/issues/TCC/TCC.db
+sqlite3 /Users/<user>/issues/TCC/TCC.db
+sqlite> .schema
+...
+sqlite> .tables
+access            
+active_policy     
+expired         
+access_overrides  
+admin             
+policies
+sqlite> select * from access;
+...
+sqlite> select service, client_type, client, auth_value, auth_reason from access where service = "kTCCServiceScreenCapture";
+...
+kTCCServiceScreenCapture|1|/Library/PrivilegedHelperTools/scthostp|2|4
+           ~~~~~~~~~~~~~                                  ~~~~~~~~
+...
+```
