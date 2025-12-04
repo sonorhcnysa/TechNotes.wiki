@@ -59,6 +59,36 @@ reference:
   * where `test` is the account to have no-password `sudo` privilege.  
 * **look for validation error messages from** `visudo`
 
+### LaunchDaemons / LaunchAgents
+
+These are controlled and configured with the command-line launchctl utility.  When dealing with LaunchDaemons, use sudo; when dealing with LaunchAgents, don’t.
+
+`[sudo] launchctl load|unload…` is legacy/obsolete syntax (though these still work as of macOS Tahoe).  Instead use:
+
+for LaunchDaemons:
+```
+sudo launchctl bootstrap system /Library/LaunchDaemons/com.bgrove.activtrak.daemon.plist
+sudo launchctl bootout system /Library/LaunchDaemons/com.bgrove.activtrak.daemon.plist
+```
+for LaunchAgents:
+```
+launchctl bootstrap gui/<uid> /Library/LaunchAgents/com.bgrove.activtrak.agent.plist
+launchctl bootout gui/<uid> /Library/LaunchAgents/com.bgrove.activtrak.agent.plist
+```
+**Disabled Status**
+
+Launchd daemons/agents may be disabled such that the processes do not start even though everything else about the installation of the daemon/agent and its plist file are in order.
+
+To see which are disabled (these list enabled too):
+```
+launchctl print-disabled system
+launchctl print-disabled gui/<uid>
+```
+To enable:
+```
+launchctl enable gui/<uid>/com.bgrove.scthostp
+sudo launchctl enable system/com.bgrove.svctcom
+```
 ### Mission Control
 (launch) Mission Control: **ctrl** + ↑  
 Application windows: **ctrl** + ↓  
