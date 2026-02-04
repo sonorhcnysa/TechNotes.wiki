@@ -1,3 +1,10 @@
+## Git Worktrees
+Work in directories outside of cloned repo, in disctinct branches: [git-worktree](https://git-scm.com/docs/git-worktree).  
+`git worktree add <path> <branch>` -> existing branch  
+`git worktree add c:/trees/AP-4321 -b bug/AP-4321_fix_xyz` -> new branch named `bug/AP-4321_fix_xyz`  
+`git worktree add ../hotfix` -> new branch named `hotfix`  
+
+
 ## Windows
 ### config
 ~/.gitconfig
