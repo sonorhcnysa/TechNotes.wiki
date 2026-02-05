@@ -1,8 +1,16 @@
 ## Git Worktrees
 Work in directories outside of cloned repo, in disctinct branches: [git-worktree](https://git-scm.com/docs/git-worktree).  
-`git worktree add <path> <branch>` -> existing branch  
 `git worktree add c:/trees/AP-4321 -b bug/AP-4321_fix_xyz` -> new branch named `bug/AP-4321_fix_xyz`  
+`git worktree add <path> <branch>` -> existing branch  
 `git worktree add ../hotfix` -> new branch named `hotfix`  
+
+```
+git worktree list
+c:/repos/win      b8026860 [bug/AP-3571_catch_parse_exception]
+c:/trees/AP-3549  b8026860 [bug/AP-3549_LogSender_destruction]
+```
+
+`git worktree remove c:/trees/AP-4321`
 
 
 ## Windows
