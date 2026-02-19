@@ -1,3 +1,20 @@
+# Keyboard Shortcuts for Screen Capture
+## Seemingly depends on the OS version
+### Win11 25H2
+- entire desktop to clipboard: `PrtScn`
+- entire desktop to clipboard *and* save to Screenshots: `Win` + `PrtScn` (display flashes dim)
+- current window to clipboard: `Alt` + `PrtScn`
+- current *display*: not supported
+- launch Snipping Tool: `Win` + `Shift` + `S`
+
+### Win11 24H2 (maybe this seems different because I'm testing over RDP; double-check with a direct logon)
+- launch snipping tool: `PtrScn`
+    - after snapping, this saves to clipboard and screenshots folder
+- current display: `Alt` + `PrtScn`
+    - maybe this is just the current window of the RDP client?
+
+
+
 # Win11 File Explorer Classic Context Menu
 (by default indirected behind the "Show more options" item of the new context menu)  
 `HKEY_CURRENT_USER\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32`  
