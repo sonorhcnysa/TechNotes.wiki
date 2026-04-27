@@ -81,6 +81,20 @@ Host bitbucket.org
     IdentityFile ~/.ssh/git-client-key-20200827
 ```
 
+## Signing Commits
+git supports signing with ssh, gpg or s/mime keys.
+It's expedient to sign with the same ssh key used to access GitHub.
+```
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/git-client-key-20201007.pub
+git config --global commit.gpgsign true
+```
+Also add the public key as a signing key to the GitHub account you push to.  GitHub:\
+&emsp;&emsp;**Settings**\
+&emsp;&emsp;&emsp;&emsp;> **SSH and GPG keys**\
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;> **New SSH Key**.\
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Paste your public key and ensure you change the "Key type" dropdown to **Signing Key**.
+
 ## Add executable bit to file (without a unix filesystem)
 `git update-index --chmod=+x /path/to/file`
 (https://stackoverflow.com/q/13237611/6169408)
