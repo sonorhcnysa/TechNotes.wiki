@@ -95,6 +95,15 @@ Also add the public key as a signing key to the GitHub account you push to.  Git
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;> **New SSH Key**.\
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Paste your public key and ensure you change the "Key type" dropdown to **Signing Key**.
 
+For the local `git` client to verify your signatures or anyone else's, it needs to be informed of the public keys associated with users' signatures.
+```
+git config --global gpg.ssh.allowedSignersFile "~/.ssh/git_allowed_signers"
+```
+then edit `~/.ssh/git_allowed_signers` such that each line maps a user's email to their public key:
+```
+dcox@bgrove.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCvqm3nNd...
+```
+
 ## Add executable bit to file (without a unix filesystem)
 `git update-index --chmod=+x /path/to/file`
 (https://stackoverflow.com/q/13237611/6169408)
