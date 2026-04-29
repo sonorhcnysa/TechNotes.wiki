@@ -60,7 +60,9 @@ This will prompt for the passphrase to unlock the ssh key, and cache the key for
 * add key to keychain, analogous to adding it to ssh-agent/pageant, so it may cache the password to unlock the key:  
 ```
 ssh-add -K ~/.ssh/git-client-key-20200827
+
 # and/or (this form may be necessary to store private-key passwords for commit-signing (see below) to the macOS keychain)
+
 ssh-add --apple-use-keychain ~/.ssh/git-client-key-20201007
 ```
 **Note: this doesn’t seem to stick across reboots; I’m having to repeat it each time.**
