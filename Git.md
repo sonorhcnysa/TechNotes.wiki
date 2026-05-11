@@ -114,6 +114,11 @@ dcox@bgrove.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCvqm3nNd...
 `git update-index --chmod=+x /path/to/file`
 (https://stackoverflow.com/q/13237611/6169408)
 
+## Fetch a specific tag
+Some repos have too many tags, slowing down fetches intolerably, in which case I set the repo's remote's `tagopt = --no-tags` in its `.git/config` file, in which case *no* tags are fetched.  In that case if I want to see some few specific tags (e.g. observed through the GitHub web UI), I must fetch them explicitly:
+```
+git fetch origin refs/tags/visible-tag-name:refs/tags/visible-tag-name
+```
 ## Delete tag
 * at remote repo:  
 `git push --delete <origin> <tag-name>`
